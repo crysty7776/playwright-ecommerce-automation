@@ -1,0 +1,7 @@
+{
+  "invalid_logins": [
+    {"id": "parola_gresita", "email": "georgetest613613@gmail.com", "password": "ParolaGresita123!"},
+    {"id": "email_inexistent", "email": "nu_exista_contul@gmail.com", "password": "Test56133!"},
+    {"id": "ambele_invalide", "email": "random_user@test.com", "password": "123456"}
+  ]
+}
