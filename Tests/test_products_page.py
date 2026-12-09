@@ -1,3 +1,4 @@
+import sys
 import re
 import pytest
 from pytest_playwright.pytest_playwright import page
@@ -62,7 +63,8 @@ def test_verify_product_details(page: Page):
     expect(page.locator(details_page.product_brand)).to_be_visible()
     expect(page.locator(details_page.write_review_tab)).to_be_visible()
 
-@pytest.mark.regression    
+@pytest.mark.regression
+@pytest.mark.skipif(sys.platform != "win32", reason="Visual baseline captured on Windows")
 def test_product_details_visual(page: Page, assert_snapshot):
     products_page = ProductsPage(page)
     products_page.open_products()

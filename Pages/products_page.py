@@ -15,6 +15,7 @@ class ProductsPage(BasePage):
 
     def open_products(self):
         self.click_element(self.products_nav_link)
+        self.page.wait_for_url("**/products", wait_until="load")
 #Aici asteapta pt keyword ul necesar in pagina de search
     def search_product(self, keyword: str):
         self.fill_element(self.search_input, keyword)
@@ -28,6 +29,7 @@ class ProductsPage(BasePage):
         self.page.locator(".brands-name a", has_text=brand_name).click()
 #Aici pune produsul declarat in test_cart sau products
     def add_product_to_cart_by_index(self, index: int):
+        self.page.wait_for_load_state("load")
         self.page.locator(self.add_to_cart_buttons).nth(index).click()
 
     def click_continue_shopping(self):
