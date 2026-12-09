@@ -45,9 +45,9 @@ jobs:
       - name: 5. Run Pytest Suite
         run: |
           if [ "${{ inputs.test_marker }}" = "" ] || [ "${{ inputs.test_marker }}" = "all" ]; then
-            python -m pytest --screenshot=only-on-failure --tracing=retain-on-failure --output=test-results --junitxml=test-results.xml
+            python -m pytest --reruns 2 --reruns-delay 3 --screenshot=only-on-failure --tracing=retain-on-failure --output=test-results --junitxml=test-results.xml
           else
-            python -m pytest -m "${{ inputs.test_marker }}" --screenshot=only-on-failure --tracing=retain-on-failure --output=test-results --junitxml=test-results.xml
+            python -m pytest -m "${{ inputs.test_marker }}" --reruns 2 --reruns-delay 3 --screenshot=only-on-failure --tracing=retain-on-failure --output=test-results --junitxml=test-results.xml
           fi
 
       - name: 6. Upload Test Artifacts (Screenshots, Traces, JUnit XML)

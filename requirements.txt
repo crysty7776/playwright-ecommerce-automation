@@ -3,3 +3,4 @@ playwright
 pytest-playwright
 pytest-playwright-visual
 pytest-xdist
+pytest-rerunfailures
