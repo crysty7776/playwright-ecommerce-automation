@@ -1,9 +1,12 @@
 import time
+import os
 import pytest
 from Pages.login_page import LoginPage
 from Pages.home_page import HomePage
 from playwright.sync_api import Page, expect
 from Pages.register_page import RegisterPage
+
+TEST_PASSWORD = os.getenv("TEST_USER_PASSWORD", "SuperPassword123!")
 
 # Partea de cod care adauga data pt sign in
 @pytest.mark.regression
@@ -17,7 +20,7 @@ def test_user_signup_flow(page: Page):
     login_page.fill_signup_form("George P.", email_unic)
     expect(page.locator("b").filter(has_text="Enter Account Information")).to_be_visible()
     register_page.fill_account_details(
-        password="SuperPassword123!",
+        password=TEST_PASSWORD,
         fname="George",
         lname="test",
         address="Strada Testului 123",
@@ -67,7 +70,7 @@ def test_register_and_delete_account(page: Page):
 
     #Aici genereaza un email generat din timestamp pentru a fi unic la fiecare rulare a testului
     unique_email = f"test_{int(time.time())}@gmail.com"
-    password = "Test613613613"
+    password = TEST_PASSWORD
 
     # Pasul 1: Mergem la Signup și pornim înregistrarea
     page.locator("a[href='/login']").click()

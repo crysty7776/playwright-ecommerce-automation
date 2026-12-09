@@ -43,6 +43,8 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: 5. Run Pytest Suite
+        env:
+          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
         run: |
           if [ "${{ inputs.test_marker }}" = "" ] || [ "${{ inputs.test_marker }}" = "all" ]; then
             python -m pytest --reruns 2 --reruns-delay 3 --screenshot=only-on-failure --tracing=retain-on-failure --output=test-results --junitxml=test-results.xml
