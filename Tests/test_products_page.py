@@ -13,7 +13,7 @@ def test_search_product(page: Page):
     products_page.open_products()
     products_page.search_product("blue")
 
-    expect(page.locator(products_page.page_title)).to_have_text("Searched Products")
+    expect(page.locator(products_page.page_title)).to_have_text("Test fail 1")
 
     titles = page.locator(products_page.product_titles).all_inner_texts()
     assert len(titles) > 0, "Nu a fost găsit niciun produs!"
